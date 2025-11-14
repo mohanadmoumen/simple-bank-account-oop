@@ -8,6 +8,7 @@ class BankAccount:
         
         print(f"\nAccount'{self.name}' created.\nBalance = ${self.balance:.2f}")
 
+
     def getBalance(self):
         print(f"\nAccount '{self.name}' balance = ${self.balance:.2f}")
 
@@ -35,7 +36,6 @@ class BankAccount:
             print(f'\nWithdrw interrput: {error}')
 
 
-
     def transfer(self, amount, account):
         try:
             print('\n------------------\n\nBeginning' \
@@ -53,3 +53,18 @@ class InterestRewardsAccount(BankAccount):
         self.balance = self.balance+(amount*1.05)
         print("\nDeposit cpmplete.")
         self.getBalance()
+
+
+class SavingsAccount(InterestRewardsAccount):
+    def __init__(self, inialAmount, account_name):
+        super().__init__(inialAmount, account_name)
+        self.fee = 5
+    
+    def withdraw(self, amount):
+        try:
+            self.viableTransaction(amount + self.fee)
+            self.balance = self.balance - (amount + self.fee)
+            print("\nWithdraw completed.")
+            self.getBalance()
+        except BalanceExeption as error:
+            print(f'\nWithdraw interrupted: {error}')
